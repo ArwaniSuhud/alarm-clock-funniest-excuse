@@ -54,6 +54,7 @@ def write_atomic(text: str, path: str) -> None:
         with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
             handle.write(text)
         os.replace(tmp, path)
+        os.chmod(path, 0o644)
     except BaseException:
         try:
             os.unlink(tmp)
